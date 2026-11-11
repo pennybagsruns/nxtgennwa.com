@@ -603,6 +603,7 @@
     line-height: 1.25;
   }
   .tip-meta { margin: 2px 0 0; font-size: 13px; color: #4a4f57; }
+  .tip-note { font-weight: 600; color: var(--ink); }
   .day:focus-visible { outline: 2px solid var(--cloud); outline-offset: 1px; }
 
   .agenda { padding: clamp(16px, 2.4vw, 22px); }
@@ -1593,10 +1594,14 @@ const EVENTS = [
   { date: "2026-10-25", time: "9:00 AM – 5:00 PM", title: "Drift NWA Final", place: "Drake Field" },
   { date: "2026-10-27", time: "6:00 PM", title: "Tuner Tuesday Trunk or Treat", place: "Boardwalk" },
   { date: "2026-11-01", time: "8:00 – 11:00 AM", title: "Black Top", place: "4204 S Pinnacle Hills Pkwy", notes: "Daylight Savings Reminder!" },
+  { date: "2026-11-10", time: "6:00 PM", title: "Tuner Tuesday", place: "Pinnacle Tire Plaza", notes: "Food Drive" },
+  { date: "2026-11-21", time: "9:00 AM – 5:00 PM", title: "Toge Mountain Drift Event", place: "935 Passion Play Rd", notes: "$10 spectator entry · Ride-alongs in the drift cars · Food trucks on site" },
+  { date: "2026-11-22", time: "9:00 AM – 5:00 PM", title: "Toge Mountain Drift Event", place: "935 Passion Play Rd", notes: "$10 spectator entry · Ride-alongs in the drift cars · Food trucks on site" },
   { date: "2026-11-28", time: "5:00 – 7:00 PM", title: "SPECTRE Exotics Night", place: "4100 S Pinnacle Hills Pkwy" },
   { date: "2026-11-29", time: "8:00 – 11:00 AM", title: "Cruising the Ozarks - Cars & Coffee", place: "Pig Trails Harley-Davidson" },
   { date: "2026-11-29", time: "10:00 AM", title: "SPECTRE Morning Cruise", place: "Hubbard Clothing Co." },
-  { date: "2026-12-01", time: "6:00 PM", title: "Tuner Tuesday", place: "TBD", notes: "Check back soon" },
+  { date: "2026-12-01", time: "6:00 PM", title: "Tuner Tuesday", place: "Pinnacle Tire Plaza", notes: "Toy Drive" },
+  { date: "2026-12-27", time: "8:00 – 11:00 AM", title: "Cruising the Ozarks - Cars & Coffee", place: "Pig Trails Harley-Davidson" },
 ];
 
 /* ==================================================================
@@ -1609,13 +1614,12 @@ const EVENTS = [
    skip  = dates it does NOT happen, e.g. when a special event replaces it
    ================================================================== */
 const WEEKLY = [
-  { day: "Tuesday", time: "6:00 PM", title: "Tuner Tuesday", from: "2026-10-06", until: "2026-11-10", skip: ["2026-10-27", "2026-11-03", "2026-11-17", "2026-11-24"],
+  { day: "Tuesday", time: "6:00 PM", title: "Tuner Tuesday", from: "2026-10-06", until: "2026-11-10", skip: ["2026-10-27", "2026-11-03", "2026-11-10", "2026-11-17", "2026-11-24"],
     /* where each week's meet is held (date: place) */
     where: {
       "2026-10-06": "Boardwalk",
       "2026-10-13": "Pinnacle Tire Plaza",
       "2026-10-20": "Fayetteville",
-      "2026-11-10": "Pinnacle Tire Plaza",
     } },
 ];
 
@@ -1633,6 +1637,7 @@ const PLACES = {
   "Drake Field":         "311 W Ernest Lancaster Dr, Fayetteville, AR",
   "Pig Trails Harley-Davidson": "2409 W Hudson Rd, Rogers, AR 72756",
   "OZ Wraps":            "2976 American St, Springdale, AR 72764",
+  "935 Passion Play Rd": "935 Passion Play Rd, Eureka Springs, AR",
 };
 
 /* ==================================================================
@@ -1805,6 +1810,7 @@ const MAILING_LIST = "https://assets.mailerlite.com/jsonp/2747767/forms/20250796
       const addr = e.place && PLACES[e.place];
       const meta = addr ? e.time : [e.time, e.place].filter(Boolean).join(" \u00b7 ");
       if (meta) { const m = document.createElement("p"); m.className = "tip-meta"; m.textContent = meta; row.appendChild(m); }
+      if (e.notes) { const n = document.createElement("p"); n.className = "tip-meta tip-note"; n.textContent = e.notes; row.appendChild(n); }
       if (addr) {
         const box = document.createElement("div");
         box.className = "tip-place";
@@ -1828,7 +1834,6 @@ const MAILING_LIST = "https://assets.mailerlite.com/jsonp/2747767/forms/20250796
         box.append(ask, btns);
         row.appendChild(box);
       }
-      if (e.notes) { const n = document.createElement("p"); n.className = "tip-meta"; n.textContent = e.notes; row.appendChild(n); }
       if (!past) {
         const links = calLinks(e);
         const cal = document.createElement("div"); cal.className = "tip-cal";
