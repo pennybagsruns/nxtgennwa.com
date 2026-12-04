@@ -1,4 +1,4 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://nxtgennwa.com/sitemap.xml
+Jacob Tyburski
+YOUR STUDENT ID 300360122
+https://github.com/pennybagsruns/job-watcher
+https://pennybagsruns.github.io/job-watcher/
